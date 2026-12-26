@@ -1,0 +1,16 @@
+$ sh run_replay.sh OBTAINED__can_trace.csv sim 190
+================ RESULTS (sim) ================
+[REPLAY] 20907 frames, 190.0 s of CAN traffic
+[REPLAY] RESULT frames=20907 speed=19006 temp=1901 skipped=0 subs(speed)=2 subs(temp)=1
+[REPLAY] RESULT timing error: min=0.1 avg=0.2 p99=0.2 max=5.4 us
+[SUB brake_ecu] RESULT topic=speed prio=21 received=19006 (copy=19006 zc=0) dropped=0 min=2.6 avg=2.8 p99=3.5 max=8.9 us
+[SUB hmi_speed] RESULT topic=speed prio=10 received=19006 (copy=19006 zc=0) dropped=0 min=8.2 avg=8.7 p99=11.0 max=18.0 us
+[SUB hmi_temp] RESULT topic=temp prio=10 received=1901 (copy=1901 zc=0) dropped=0 min=2.6 avg=2.9 p99=3.9 max=5.6 us
+$ sh run_replay.sh real_can_trace.csv real
+================ RESULTS (real) ================
+[REPLAY] 4309 frames, 391.7 s of CAN traffic
+[REPLAY] RESULT frames=4309 speed=3917 temp=392 skipped=0 subs(speed)=2 subs(temp)=1
+[REPLAY] RESULT timing error: min=0.1 avg=0.2 p99=0.2 max=1.4 us
+[SUB brake_ecu] RESULT topic=speed prio=21 received=3917 (copy=3917 zc=0) dropped=0 min=2.6 avg=3.0 p99=4.8 max=10.1 us
+[SUB hmi_speed] RESULT topic=speed prio=10 received=3917 (copy=3917 zc=0) dropped=0 min=8.3 avg=9.3 p99=13.7 max=22.4 us
+[SUB hmi_temp] RESULT topic=temp prio=10 received=392 (copy=392 zc=0) dropped=0 min=2.8 avg=4.2 p99=6.1 max=7.6 us

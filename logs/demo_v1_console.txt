@@ -1,0 +1,48 @@
+============================================
+ LoLa-inspired Zero-Copy Pub-Sub on QNX
+ CPU clock: 2496005000 cycles/s
+============================================
+[BROKER] started  pid=540693 chid=1  name=/dev/name/local/lola_broker
+[BROKER] topic 'speed' advertised: 16 slots x 16 bytes (shm /lola_speed)
+[PUB speed] pid=540695  CAN 0x101  period=10 ms  samples=300  payload=16 B
+[BROKER] topic 'temp' advertised: 16 slots x 16 bytes (shm /lola_temp)
+[BROKER] pid 540697 subscribed to 'speed' (prio 21)
+[BROKER] pid 540698 subscribed to 'speed' (prio 10)
+[PUB temp] pid=540696  CAN 0x2A0  period=100 ms  samples=30  payload=16 B
+[SUB brake_ecu] pid=540697 chid=1 subscribed to 'speed' (prio 21)
+[BROKER] pid 540699 subscribed to 'temp' (prio 10)
+[SUB hmi_speed] pid=540698 chid=1 subscribed to 'speed' (prio 10)
+[SUB hmi_temp] pid=540699 chid=1 subscribed to 'temp' (prio 10)
+[SUB brake_ecu] seq=1    CAN 0x101 value=41.00  latency=9.2 us
+[SUB hmi_speed] seq=1    CAN 0x101 value=41.00  latency=84.2 us
+[SUB brake_ecu] seq=2    CAN 0x101 value=42.00  latency=17.5 us
+[SUB hmi_speed] seq=2    CAN 0x101 value=42.00  latency=69.2 us
+[SUB brake_ecu] seq=3    CAN 0x101 value=43.00  latency=12.5 us
+[SUB hmi_speed] seq=3    CAN 0x101 value=43.00  latency=35.9 us
+[SUB hmi_temp] seq=1    CAN 0x2A0 value=80.00  latency=10.3 us
+[SUB hmi_temp] seq=2    CAN 0x2A0 value=80.00  latency=14.7 us
+[SUB hmi_temp] seq=3    CAN 0x2A0 value=80.00  latency=10.0 us
+[SUB brake_ecu] seq=50   CAN 0x101 value=70.00  latency=18.2 us
+[SUB hmi_speed] seq=50   CAN 0x101 value=70.00  latency=127.0 us
+[SUB brake_ecu] seq=100  CAN 0x101 value=60.00  latency=24.7 us
+[SUB hmi_speed] seq=100  CAN 0x101 value=60.00  latency=245.4 us
+[SUB brake_ecu] seq=150  CAN 0x101 value=50.00  latency=22.7 us
+[SUB hmi_speed] seq=150  CAN 0x101 value=50.00  latency=185.2 us
+[SUB brake_ecu] seq=200  CAN 0x101 value=80.00  latency=29.8 us
+[SUB hmi_speed] seq=200  CAN 0x101 value=80.00  latency=76.7 us
+[SUB brake_ecu] seq=250  CAN 0x101 value=50.00  latency=104.6 us
+[SUB hmi_speed] seq=250  CAN 0x101 value=50.00  latency=175.3 us
+[SUB brake_ecu] seq=300  CAN 0x101 value=60.00  latency=15.5 us
+[SUB hmi_speed] seq=300  CAN 0x101 value=60.00  latency=42.9 us
+[PUB speed] done, 300 samples published to 2 subscriber(s)
+[SUB brake_ecu] RESULT topic=speed prio=21 received=300 dropped=0 min=6.6 avg=41.8 p99=344.4 max=3571.9 us
+[BROKER] pid 540697 left 'speed'
+[SUB hmi_speed] RESULT topic=speed prio=10 received=300 dropped=0 min=12.3 avg=60.1 p99=395.2 max=1364.6 us
+[BROKER] pid 540698 left 'speed'
+[PUB temp] done, 30 samples published to 1 subscriber(s)
+[SUB hmi_temp] RESULT topic=temp prio=10 received=30 dropped=0 min=8.4 avg=24.7 p99=45.9 max=121.9 us
+[BROKER] pid 540699 left 'temp'
+[BROKER] shutdown, removing shared memory
+============================================
+ Demo finished. Middleware v1 working.
+============================================

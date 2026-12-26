@@ -1,0 +1,63 @@
+============================================
+ LoLa-inspired Adaptive Pub-Sub on QNX  (v3)
+ Copy threshold: 16384 bytes
+ CPU clock: 2496005000 cycles/s
+============================================
+[BROKER] started  pid=4263957 chid=1  name=/dev/name/local/lola_broker
+[BROKER] topic 'speed' advertised: 16 slots x 16 bytes, path=COPY (shm /lola_speed)
+[PUB speed] pid=4263959  CAN 0x101  period=10 ms  samples=300  payload=16 B  prio=21  path=COPY
+[BROKER] topic 'temp' advertised: 16 slots x 16 bytes, path=COPY (shm /lola_temp)
+[PUB temp] pid=4263960  CAN 0x2A0  period=100 ms  samples=30  payload=16 B  prio=10  path=COPY
+[BROKER] topic 'camera' advertised: 16 slots x 262144 bytes, path=ZERO-COPY (shm /lola_camera)
+[BROKER] pid 4263962 subscribed to 'speed' (prio 21)
+[BROKER] pid 4263963 subscribed to 'speed' (prio 10)
+[BROKER] pid 4263964 subscribed to 'temp' (prio 10)
+[BROKER] pid 4263965 subscribed to 'camera' (prio 21)
+[BROKER] pid 4263966 subscribed to 'camera' (prio 10)
+[PUB camera] pid=4263961  CAN 0x7C0  period=33 ms  samples=90  payload=262144 B  prio=21  path=ZERO-COPY
+[SUB brake_ecu] pid=4263962 chid=1 subscribed to 'speed' (prio 21)
+[SUB hmi_speed] pid=4263963 chid=1 subscribed to 'speed' (prio 10)
+[SUB hmi_temp] pid=4263964 chid=1 subscribed to 'temp' (prio 10)
+[SUB adas_fusion] pid=4263965 chid=1 subscribed to 'camera' (prio 21)
+[SUB recorder] pid=4263966 chid=1 subscribed to 'camera' (prio 10)
+[SUB hmi_speed] seq=1    CAN 0x101 value=41.00 via COPY  latency=4.9 us
+[SUB brake_ecu] seq=1    CAN 0x101 value=41.00 via COPY  latency=33.2 us
+[SUB hmi_speed] seq=2    CAN 0x101 value=42.00 via COPY  latency=22.8 us
+[SUB brake_ecu] seq=2    CAN 0x101 value=42.00 via COPY  latency=112.5 us
+[SUB adas_fusion] seq=1    frame 262144 B via ZERO-COPY  latency=48.9 us
+[SUB recorder] seq=1    frame 262144 B via ZERO-COPY  latency=99.3 us
+[SUB adas_fusion] seq=2    frame 262144 B via ZERO-COPY  latency=54.9 us
+[SUB recorder] seq=2    frame 262144 B via ZERO-COPY  latency=190.7 us
+[SUB hmi_temp] seq=1    CAN 0x2A0 value=80.00 via COPY  latency=10.0 us
+[SUB hmi_temp] seq=2    CAN 0x2A0 value=80.00 via COPY  latency=7.6 us
+[SUB hmi_speed] seq=50   CAN 0x101 value=70.00 via COPY  latency=6.9 us
+[SUB brake_ecu] seq=50   CAN 0x101 value=70.00 via COPY  latency=62.0 us
+[SUB hmi_speed] seq=100  CAN 0x101 value=60.00 via COPY  latency=6.7 us
+[SUB brake_ecu] seq=100  CAN 0x101 value=60.00 via COPY  latency=69.3 us
+[SUB hmi_speed] seq=150  CAN 0x101 value=50.00 via COPY  latency=8.8 us
+[SUB brake_ecu] seq=150  CAN 0x101 value=50.00 via COPY  latency=37.9 us
+[SUB adas_fusion] seq=50   frame 262144 B via ZERO-COPY  latency=8.5 us
+[SUB recorder] seq=50   frame 262144 B via ZERO-COPY  latency=29.7 us
+[SUB hmi_speed] seq=200  CAN 0x101 value=80.00 via COPY  latency=20.4 us
+[SUB brake_ecu] seq=200  CAN 0x101 value=80.00 via COPY  latency=62.3 us
+[SUB hmi_speed] seq=250  CAN 0x101 value=50.00 via COPY  latency=6.2 us
+[SUB brake_ecu] seq=250  CAN 0x101 value=50.00 via COPY  latency=35.9 us
+[SUB hmi_speed] seq=300  CAN 0x101 value=60.00 via COPY  latency=6.7 us
+[SUB brake_ecu] seq=300  CAN 0x101 value=60.00 via COPY  latency=39.6 us
+[PUB speed] done, 300 samples published to 2 subscriber(s)  (copy=300, zero-copy=0)
+[SUB brake_ecu] RESULT topic=speed prio=21 received=300 (copy=300 zc=0) dropped=0 min=11.9 avg=28.8 p99=164.5 max=331.5 us
+[BROKER] pid 4263962 left 'speed'
+[SUB hmi_speed] RESULT topic=speed prio=10 received=300 (copy=300 zc=0) dropped=0 min=4.0 avg=11.4 p99=42.5 max=149.4 us
+[BROKER] pid 4263963 left 'speed'
+[PUB camera] done, 90 samples published to 2 subscriber(s)  (copy=0, zero-copy=90)
+[SUB adas_fusion] RESULT topic=camera prio=21 received=90 (copy=0 zc=90) dropped=0 min=6.5 avg=22.9 p99=130.7 max=151.9 us
+[BROKER] pid 4263965 left 'camera'
+[SUB recorder] RESULT topic=camera prio=10 received=90 (copy=0 zc=90) dropped=0 min=6.7 avg=36.3 p99=190.7 max=207.6 us
+[BROKER] pid 4263966 left 'camera'
+[PUB temp] done, 30 samples published to 1 subscriber(s)  (copy=30, zero-copy=0)
+[SUB hmi_temp] RESULT topic=temp prio=10 received=30 (copy=30 zc=0) dropped=0 min=6.1 avg=12.3 p99=22.8 max=94.0 us
+[BROKER] pid 4263964 left 'temp'
+[BROKER] shutdown, removing shared memory
+============================================
+ Demo finished. Middleware v3 (adaptive) working.
+============================================
