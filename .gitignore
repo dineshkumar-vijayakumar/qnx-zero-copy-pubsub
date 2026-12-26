@@ -1,0 +1,10 @@
+# QNX build output
+*.o
+*.so
+build/
+aarch64le/
+x86_64/
+.metadata/
+# Python
+__pycache__/
+*.pyc
