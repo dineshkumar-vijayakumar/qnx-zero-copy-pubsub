@@ -4,7 +4,8 @@ A LoLa-inspired, **adaptive zero-copy publish–subscribe middleware** for the *
 built for a CAN-based automotive sensor network. Small samples are copied; large samples stay in
 shared memory, and only a short pulse is sent.
 
-M.Tech Embedded Systems mini project (QNX RTOS course), SRM Institute of Science and Technology.
+Built in Oct–Nov 2026 during my M.Tech in Embedded Systems at SRM Institute of Science and Technology;
+published here in Dec 2026.
 Author: **Dineshkumar V**
 
 ## Key results (Raspberry Pi 4, QNX 8.0, bare metal)
@@ -93,8 +94,8 @@ python3 scripts/plot_figures.py data/bench_v21_rpi4_summary.csv _rpi4  # Pi figu
 ## Honest scope
 - **Where the numbers come from:** Raspberry Pi 4 Model B with QNX SDP 8.0 (main results) and a QNX 8 VM on VMware (development). Every number above is in `data/` or `logs/`.
 - **What 7.9 µs means:** it is the hand-off latency, the time until the subscriber is told the sample is ready. The subscriber then reads the 1 MB in place; that read takes about 1.85 ms (`rp50_med` in `data/bench_v21_rpi4_summary.csv`).
-- **No physical CAN bus:** the ESP32 / MCP2515 nodes only passed loopback tests. CAN traffic was emulated on the Pi by `src/can_replay.c`, which replays a simulated trace and a public real-truck CAN log (CSS Electronics, MIT licence) at their recorded time stamps. See [`docs/can_trace_README.md`](docs/can_trace_README.md).
-- **Course project:** each program is a single C file written for a QNX RTOS course; it is not production-hardened.
+- **CAN by software trace replay, not a physical bus:** on the Pi, `src/can_replay.c` publishes CAN frames into the middleware from a simulated trace and a public real-truck CAN log (CSS Electronics, MIT licence), at their recorded time stamps. No frame went over a CAN transceiver. The two-node ESP32 + MCP2515 bus was not completed; those nodes only passed loopback tests. See [`docs/can_trace_README.md`](docs/can_trace_README.md).
+- **Code maturity:** each program is a single C file; it is a measured prototype, not production-hardened code.
 
 ## Status
 - [x] Middleware v1 (zero-copy), v3 (adaptive), v3.1 (priority-ordered fan-out)
