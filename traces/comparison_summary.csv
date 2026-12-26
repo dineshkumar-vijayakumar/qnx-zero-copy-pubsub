@@ -1,0 +1,12 @@
+kind,class_,source,nominal_ms,frames,mean_period_ms,jitter_std_us,dev_min_us,dev_max_us,abs_dev_p99_us,min,max,mean,std,max_rate_per_s,p99_rate_per_s,resolution,frames_per_s,bus_load_pct
+timing,10 ms class,SIM  0x101 speed,10.0,39000.0,9.997,35.479,-145.0,140.0,92.0,,,,,,,,,
+timing,10 ms class,REAL EEC1 0x0CF00400 (RPM),10.0,39167.0,10.001,499.218,-2000.0,2050.0,1300.0,,,,,,,,,
+timing,100 ms class,SIM  0x2A0 temp,100.0,3900.0,99.97,35.703,-156.0,97.0,113.02,,,,,,,,,
+timing,100 ms class,REAL CCVS1 0x18FEF100 (speed),100.0,3917.0,100.007,302.119,-1700.0,1900.0,1150.0,,,,,,,,,
+timing,1000 ms class,REAL ET1 0x18FEEE00 (coolant),1000.0,392.0,1000.067,515.444,-1650.0,1750.0,1605.0,,,,,,,,,
+signal,speed [km/h],SIM,,,,,,,,0.0,95.13,51.653,32.626,4.382,4.368,0.11,,
+signal,speed [km/h],REAL,,,,,,,,19.0,95.55,73.063,12.24,3.365,2.477,0.01,,
+signal,temp [degC],SIM,,,,,,,,31.84,89.4,75.369,14.506,0.634,0.608,0.01,,
+signal,temp [degC],REAL,,,,,,,,90.0,97.0,93.704,1.884,1.0,1.0,1.0,,
+bus,whole bus,"SIM (2 IDs, 500 kbit/s, 11-bit)",,,,,,,,,,,,,,,110.0,2.86
+bus,whole bus,"REAL (142 IDs, 250 kbit/s J1939, 29-bit)",,,,,,,,,,,,,,,743.1,46.07
